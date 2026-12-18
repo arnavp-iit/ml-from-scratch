@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+build/
+dist/
+
+# uv / virtual environment (recreate any time with `uv sync`)
+.venv/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Editors
+.vscode/
+.idea/
+
+# Data: never commit datasets (large files; competition rules usually forbid sharing them)
+data/
+*.csv
+*.parquet
+*.zip
+submissions/
+!competitions/kaggle/data/
+competitions/kaggle/data/*
+!competitions/kaggle/data/.gitkeep
+
+# Secrets
+.env
+kaggle.json
+
+# OS
+.DS_Store
+Thumbs.db

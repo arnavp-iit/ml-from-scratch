@@ -1,0 +1,53 @@
+[project]
+name = "mlscratch"
+version = "0.1.0"
+description = "Classic machine learning algorithms implemented from scratch with NumPy."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Arnav" }]
+requires-python = ">=3.12"
+# Runtime dependencies: the ONLY libraries allowed inside src/mlscratch/ (project rule).
+# Add with:  uv add <package>
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+]
+
+[dependency-groups]
+# Tools for developing the library. Add with:  uv add --dev <package>
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+# Notebooks, plotting and experiments. Add with:  uv add --group notebooks <package>
+notebooks = [
+    "jupyterlab>=4",
+    "ipykernel>=6",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+]
+
+[tool.uv]
+# `uv sync` installs both groups by default
+default-groups = ["dev", "notebooks"]
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-rfE"
+
+[tool.ruff]
+line-length = 110
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "NPY"]
+
+[tool.ruff.lint.per-file-ignores]
+# The skeletons import numpy before any code uses it. Delete this line once every module is implemented
+# (ROADMAP v1.0), so the linter can catch genuinely unused imports again.
+"src/mlscratch/*.py" = ["F401"]
