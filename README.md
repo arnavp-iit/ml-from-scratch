@@ -12,6 +12,7 @@
 
 [Getting started](docs/guides/getting-started.md) ·
 [Learn the algorithms](docs/README.md) ·
+[Winter plan](PLAN.md) ·
 [Roadmap](ROADMAP.md) ·
 [Contributing](CONTRIBUTING.md)
 
