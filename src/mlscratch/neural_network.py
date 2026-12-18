@@ -99,7 +99,12 @@ class NeuralNetwork:
         raise NotImplementedError
 
     def _forward(self, X):
-        """Return (Zs, As) lists."""
+        """Return (Zs, As): two lists of length L+1, where L = number of weight layers.
+
+        As[0] = X (the input), As[l] = activation output of layer l, As[-1] = network output.
+        Zs[0] = None (the input has no pre-activation), Zs[l] = As[l-1] @ W[l-1] + b[l-1].
+        (Notebook 06's gradient check relies on this layout.)
+        """
         # TODO
         raise NotImplementedError
 
