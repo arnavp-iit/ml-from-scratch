@@ -44,12 +44,12 @@ gantt
 - [ ] `LinearRegression`: gradient descent
 - [ ] `LinearRegression`: normal equation + ridge
 - [ ] `PolynomialRegression`
-- [ ] Notebook `01_linear_regression.ipynb`
+- [ ] Notebook `01_linear_regression__california_housing.ipynb`
 - [ ] Report §4.1
 
 ### v0.4: Classification
 - [ ] `LogisticRegression`
-- [ ] Notebook `02_logistic_regression.ipynb` · Report §4.2
+- [ ] Notebook `02_logistic_regression__breast_cancer.ipynb` · Report §4.2
 
 ### v0.5: Distance-based
 - [ ] `pairwise_distances` (vectorised) · `KNNClassifier` · `KNNRegressor`

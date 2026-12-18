@@ -90,7 +90,7 @@ yet. Dad asks the ✅ *Self-check* questions at the bottom of each algorithm doc
 ### Wed 23 Dec · Day 5: Normal equation, polynomial, ridge + first notebook
 - [ ] **👨‍🏫 Teach:** normal equation derivation + the convexity proof (§4)
 - [ ] Implement `_fit_normal_equation` (with ridge), `PolynomialRegression` → **5/5**
-- [ ] Notebook `01_linear_regression.ipynb` on California Housing: loss curves for 4 learning rates, GD vs normal equation, degree vs overfitting
+- [ ] Notebook `01_linear_regression__california_housing.ipynb` on California Housing: loss curves for 4 learning rates, GD vs normal equation, degree vs overfitting
 - [ ] Draft report §4.1 in [`reports/library-report.md`](reports/library-report.md)
 
 ### Thu 24 Dec · Day 6: Logistic regression
@@ -99,7 +99,7 @@ yet. Dad asks the ✅ *Self-check* questions at the bottom of each algorithm doc
 - [ ] Explain back: *"Why cross-entropy and not MSE?"*
 
 ### Fri 25 Dec · Day 7 🎄: Light day: notebook + first Kaggle publication
-- [ ] Notebook `02_logistic_regression.ipynb` (Breast Cancer): decision boundary, threshold vs precision/recall
+- [ ] Notebook `02_logistic_regression__breast_cancer.ipynb` (Breast Cancer): decision boundary, threshold vs precision/recall
 - [ ] **Kaggle:** publish notebook 01 as a public Kaggle Notebook (see [Publishing on Kaggle](#-publishing-on-kaggle))
 - [ ] Tag the release: `git tag -a v0.3.0 -m "Regression"` → `git push --tags`; add a CHANGELOG entry
 
@@ -118,8 +118,8 @@ yet. Dad asks the ✅ *Self-check* questions at the bottom of each algorithm doc
 - [ ] **🔁 Weekly review with Dad:** re-derive linear and logistic gradients from memory; answer 5 random self-check questions
 
 ### Mon 28 Dec · Day 10: Notebooks + Kaggle
-- [ ] Notebook `03_knn.ipynb`: accuracy vs k, scaled vs unscaled
-- [ ] Notebook `04_kmeans.ipynb`: iterations plot, elbow, random vs k-means++ (100 seeds)
+- [ ] Notebook `03_knn__wine.ipynb`: accuracy vs k, scaled vs unscaled
+- [ ] Notebook `04_kmeans__penguins.ipynb`: iterations plot, elbow, random vs k-means++ (100 seeds)
 - [ ] Report §4.3, §4.4
 - [ ] **Kaggle:** publish notebooks 02–04
 
@@ -130,7 +130,7 @@ yet. Dad asks the ✅ *Self-check* questions at the bottom of each algorithm doc
 
 ### Wed 30 Dec · Day 12: Decision tree (part 2)
 - [ ] `_grow` (recursion), `predict`, `depth` → **5/5**
-- [ ] Notebook `05_decision_tree.ipynb` (Titanic): depth vs train/test accuracy, printed rules
+- [ ] Notebook `05_decision_tree__titanic.ipynb` (Titanic): depth vs train/test accuracy, printed rules
 - [ ] Report §4.5 · tag `v0.6.0`
 
 ---
@@ -157,7 +157,7 @@ yet. Dad asks the ✅ *Self-check* questions at the bottom of each algorithm doc
 
 ### Mon 4 Jan · Day 17: NN on real data
 - [ ] All NN tests pass (XOR, multiclass, regression) → **5/5**
-- [ ] Notebook `06_neural_network.ipynb`: MNIST, depth/width experiments
+- [ ] Notebook `06_neural_network__mnist.ipynb`: MNIST, depth/width experiments
 - [ ] Report §4.6
 
 ### Tue 5 Jan · Day 18: Optimizers
@@ -201,19 +201,16 @@ Kaggle doesn't host code repositories. Instead you publish **notebooks** (Kaggle
 - [ ] Description: one paragraph + link to the GitHub repo
 - [ ] Each later update: **New Version** with a note ("v0.6: decision tree")
 
-### B. Publish each demo notebook
-- [ ] **Code → New Notebook** → **Add Input**: the dataset you need (e.g. *California Housing*) **and** your `mlscratch` dataset
-- [ ] First cell:
-  ```python
-  import sys; sys.path.append("/kaggle/input/<your-dataset-name>")  # the folder that CONTAINS mlscratch/
-  from mlscratch.linear_regression import LinearRegression
-  ```
-  *(Alternative once the repo is public: turn on Internet, then `!pip install git+https://github.com/arnavp-iit/ml-from-scratch.git`.)*
-- [ ] Paste the notebook content, **Save Version → Save & Run All**, set to **Public**
+### B. Publish each demo notebook (straight from GitHub)
+Every notebook has a ☁️ cell near the top that fetches the project code on Kaggle automatically, so there's no copy-pasting.
+- [ ] Kaggle → **+ Create → New Notebook** → **File → Import Notebook** → **GitHub** tab → `arnavp-iit/ml-from-scratch` → pick the notebook
+- [ ] Right panel → **Session options → Internet: On**
+- [ ] **Run All**. Check it works on Kaggle exactly as on the laptop
 - [ ] Title format: *"Linear Regression from Scratch (NumPy only)"* · tags: `numpy`, `regression`, `beginner`, `tutorial`
-- [ ] Put the GitHub link at the top of every notebook
+- [ ] **Save Version → Save & Run All** → **Share → Public**
+- [ ] Put the GitHub link in the notebook description
 
-| # | Notebook | Kaggle dataset to attach | Published |
+| # | Notebook | Dataset | Published |
 |---|---|---|---|
 | 01 | Linear & polynomial regression | California Housing Prices | ⬜ |
 | 02 | Logistic regression | Breast Cancer Wisconsin (Diagnostic) | ⬜ |
